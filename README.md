@@ -58,12 +58,52 @@ O sistema cria automaticamente as seguintes tabelas:
 - Subtrai os dias de home office de cada pessoa
 - Quem tem 50% ou mais de presença deve pagar a coca
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - Next.js 14
 - TypeScript
 - Tailwind CSS
-- Neon (PostgreSQL)
+- Neon Database (PostgreSQL)
+- Prisma ORM
 - date-fns
 - Lucide React (ícones)
+
+## Deploy na Vercel
+
+### Passo 1: Preparar o Banco de Dados
+
+1. Crie um banco de dados no [Neon](https://neon.tech)
+2. Copie a connection string do banco
+
+### Passo 2: Configurar na Vercel
+
+1. Faça push do código para um repositório Git (GitHub, GitLab, etc)
+2. Importe o projeto na [Vercel](https://vercel.com)
+3. Configure a variável de ambiente:
+   - `DATABASE_URL`: sua connection string do Neon
+
+### Passo 3: Deploy
+
+A Vercel irá automaticamente:
+- Instalar as dependências
+- Gerar o Prisma Client
+- Executar as migrations
+- Fazer o build do Next.js
+
+### Comandos Importantes
+
+```bash
+# Gerar Prisma Client localmente
+npm run db:generate
+
+# Aplicar migrations em produção
+npm run db:deploy
+```
+
+### Troubleshooting
+
+Se houver problemas no build:
+1. Verifique se a `DATABASE_URL` está correta
+2. Certifique-se de que o banco está acessível
+3. Verifique os logs de build na Vercel
 
