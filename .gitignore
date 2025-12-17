@@ -34,3 +34,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma
+/prisma/migrations/*_*/
+node_modules/.prisma/
+
+# cache
+node_modules/.cache/
+.next/cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
