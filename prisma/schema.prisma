@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Pessoa {
+  id              Int       @id @default(autoincrement())
+  nome            String    @db.VarChar(255)
+  setor           String?   @db.VarChar(255)
+  data_nascimento DateTime? @db.Date
+  ativo           Boolean   @default(true)
+  created_at      DateTime  @default(now()) @db.Timestamp(6)
+
+  dias_home_office        DiaHomeOffice[]
+  ordem_rotacao           OrdemRotacao[]
+  ferias                  Ferias[]
+  home_office_recorrente  HomeOfficeRecorrente[]
+
+  @@map("pessoas")
+}
+
+model DiaHomeOffice {
+  id         Int      @id @default(autoincrement())
+  pessoa_id  Int
+  data       DateTime @db.Date
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  pessoa Pessoa @relation(fields: [pessoa_id], references: [id], onDelete: Cascade)
+
+  @@unique([pessoa_id, data])
+  @@index([pessoa_id])
+  @@index([data])
+  @@map("dias_home_office")
+}
+
+model OrdemRotacao {
+  id         Int      @id @default(autoincrement())
+  pessoa_id  Int
+  ordem      Int
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  pessoa Pessoa @relation(fields: [pessoa_id], references: [id], onDelete: Cascade)
+
+  @@index([pessoa_id])
+  @@index([ordem])
+  @@map("ordem_rotacao")
+}
+
+model Ferias {
+  id         Int      @id @default(autoincrement())
+  pessoa_id  Int
+  data       DateTime @db.Date
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  pessoa Pessoa @relation(fields: [pessoa_id], references: [id], onDelete: Cascade)
+
+  @@unique([pessoa_id, data])
+  @@index([pessoa_id])
+  @@index([data])
+  @@map("ferias")
+}
+
+model HomeOfficeRecorrente {
+  id         Int      @id @default(autoincrement())
+  pessoa_id  Int
+  dia_semana Int      // 0 = domingo, 1 = segunda, ..., 6 = sábado
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  pessoa Pessoa @relation(fields: [pessoa_id], references: [id], onDelete: Cascade)
+
+  @@unique([pessoa_id, dia_semana])
+  @@index([pessoa_id])
+  @@map("home_office_recorrente")
+}
